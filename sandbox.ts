@@ -7,7 +7,7 @@ export const TINYFISH_SECRET = 'tinyfish-api-key'
 // these hosts. (TinyBrowser's CDP connection goes to a per-session URL that
 // carries no key, so it needs no rule.)
 const TINYFISH_HOSTS = [
-  'agent.tinyfish.ai', // TinyAgent, TinyResearch, MCP
+  'agent.tinyfish.ai', // TinyAgent, TinyResearch
   'api.search.tinyfish.ai',
   'api.fetch.tinyfish.ai',
   'api.browser.tinyfish.ai',

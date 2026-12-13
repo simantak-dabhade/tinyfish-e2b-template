@@ -13,7 +13,7 @@ This sandbox has TinyFish installed. Use it for anything that needs the live web
 
 Search and fetch are fast (seconds) and free within a daily allowance. Agent runs take 15 to 60 seconds and cost money per step, so use search or fetch whenever they are enough.
 
-The same four are available as SDKs (and, in Claude Code, as MCP tools under the `tinyfish` server):
+The same four are available as SDKs:
 
 - Python: `from tinyfish import TinyFish`
 - TypeScript (any script under `/home/user`): `import { TinyFish } from '@tiny-fish/sdk'`
