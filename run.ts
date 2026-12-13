@@ -4,15 +4,17 @@ import { createTinyFishSandbox, ensureTinyFishSecret } from './sandbox'
 // Full tour:        npm run demo
 // One command:      npm run demo -- 'tinyfish search query "best pho in Saigon" --pretty'
 // Ask Claude Code:  npm run demo -- --ask "Find Linear's pricing plans and save them to pricing.md"
-// Options:          --template tinyfish   use the production template (default tinyfish-dev)
+// Options:          --template <name>     tinyfish, tinyfish-claude, or their -dev builds
+//                                         (default tinyfish-dev; tinyfish-claude-dev with --ask)
 //                   --env                 pass the key as an env var instead of an E2B Secret
 const args = process.argv.slice(2)
 const flag = (name: string) => args.includes(name)
 const value = (name: string) => (args.includes(name) ? args[args.indexOf(name) + 1] : undefined)
 
-const template = value('--template') ?? 'tinyfish-dev'
-const keyMode = flag('--env') ? 'env' : 'secret'
 const ask = value('--ask')
+const template = value('--template') ?? (ask ? 'tinyfish-claude-dev' : 'tinyfish-dev')
+const hasClaude = template.includes('claude')
+const keyMode = flag('--env') ? 'env' : 'secret'
 const skip = new Set([value('--template'), ask])
 const command = args.find((a) => !a.startsWith('--') && !skip.has(a))
 const anthropicKey = process.env.ANTHROPIC_API_KEY
@@ -49,6 +51,7 @@ try {
   if (command) {
     await step('Your command', command)
   } else if (ask) {
+    if (!hasClaude) throw new Error('--ask needs a tinyfish-claude template')
     if (!anthropicKey) throw new Error('--ask needs ANTHROPIC_API_KEY in .env')
     await claude(ask)
   } else {
@@ -60,7 +63,9 @@ try {
       'tinyfish agent run "Extract the first 5 product names and prices. Return as JSON." --url https://scrapeme.live/shop --sync'
     )
     await step('Browser: your own Playwright code on a TinyFish browser', 'python3 tinyfish-examples/browser_playwright.py')
-    if (anthropicKey) {
+    if (!hasClaude) {
+      console.log('\nNo agent in this template. Use --template tinyfish-claude-dev for the Claude Code step.')
+    } else if (anthropicKey) {
       await claude(
         'Use TinyFish to find the current pricing plans for Linear (linear.app). Write them to /home/user/pricing.md as a table of plan name and monthly price, then print the file.'
       )

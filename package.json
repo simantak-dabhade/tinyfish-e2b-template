@@ -3,8 +3,8 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "build:dev": "tsx build.dev.ts",
-    "build:prod": "tsx build.prod.ts",
+    "build:dev": "tsx build.ts dev",
+    "build:prod": "tsx build.ts prod",
     "demo": "tsx run.ts",
     "typecheck": "tsc --noEmit"
   },
